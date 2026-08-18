@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Post</title>
+
+    <link rel="stylesheet" href="/css/post-detail.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="navbar-inner">
+
+        <a href="/home" class="logo">
+            Socially
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="/home" class="nav-link">
+                Home
+            </a>
+
+            <a href="/profile" class="nav-link">
+                Profile
+            </a>
+
+            <a href="/auth/logout" class="nav-link logout">
+                Logout
+            </a>
+
+        </nav>
+
+        <a
+            href="/posts/create"
+            class="create-post-btn"
+        >
+            + Create Post
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="post-detail-container">
+
+
+    <!-- FLASH SUCCESS -->
+
+    <% if (messages.success) { %>
+
+        <div class="flash-message success">
+
+            ✓
+
+            <span>
+                <%= messages.success %>
+            </span>
+
+        </div>
+
+    <% } %>
+
+
+    <!-- FLASH ERROR -->
+
+    <% if (messages.error) { %>
+
+        <div class="flash-message error">
+
+            !
+
+            <span>
+                <%= messages.error %>
+            </span>
+
+        </div>
+
+    <% } %>
+
+
+    <!-- POST -->
+
+    <article class="post-card">
+
+
+        <!-- POST HEADER -->
+
+        <div class="post-header">
+
+            <div class="post-user">
+
+                <div class="avatar">
+                    <%= post.user.name.charAt(0).toUpperCase() %>
+                </div>
+
+                <div class="user-info">
+
+                    <strong>
+                        <%= post.user.name %>
+                    </strong>
+
+                    <span>
+                        <%= new Date(post.createdAt).toLocaleDateString() %>
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="visibility-badge">
+
+                <% if (post.visibility === "public") { %>
+
+                    🌎 Public
+
+                <% } else { %>
+
+                    🔒 Private
+
+                <% } %>
+
+            </div>
+
+        </div>
+
+
+        <!-- IMAGE -->
+
+        <% if (post.imageurl) { %>
+
+            <div class="post-image-container">
+
+                <img
+                    src="<%= post.imageurl %>"
+                    alt="Post image"
+                    class="post-image"
+                >
+
+            </div>
+
+        <% } %>
+
+
+        <!-- CONTENT -->
+
+        <div class="post-content">
+
+            <% if (post.caption) { %>
+
+                <p class="post-caption">
+                    <%= post.caption %>
+                </p>
+
+            <% } %>
+
+
+            <% if (post.location) { %>
+
+                <div class="post-location">
+                    📍 <%= post.location %>
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </article>
+
+
+    <!-- COMMENTS -->
+
+    <section class="comments-section">
+
+        <div class="comments-header">
+
+            <h2>
+                Comments
+            </h2>
+
+            <span>
+                <%= post.comments.length %>
+            </span>
+
+        </div>
+
+
+        <!-- ADD COMMENT -->
+
+        <form
+            action="/posts/<%= post.id %>/comments"
+            method="POST"
+            class="comment-form"
+        >
+
+            <textarea
+                name="comment"
+                placeholder="Add a comment..."
+                required
+            ></textarea>
+
+            <div class="comment-form-footer">
+
+                <button
+                    type="submit"
+                    class="comment-submit"
+                >
+                    Post
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- COMMENT LIST -->
+
+        <% if (post.comments.length > 0) { %>
+
+            <div class="comments-list">
+
+                <% post.comments.forEach(comment => { %>
+
+                    <div class="comment-card">
+
+                        <div class="comment-avatar">
+
+                            <%= comment.user.name
+                                .charAt(0)
+                                .toUpperCase() %>
+
+                        </div>
+
+
+                        <div class="comment-body">
+
+                            <div class="comment-top">
+
+                                <strong>
+                                    <%= comment.user.name %>
+                                </strong>
+
+                                <span>
+                                    <%= new Date(
+                                        comment.createdAt
+                                    ).toLocaleDateString() %>
+                                </span>
+
+                            </div>
+
+
+                            <p class="comment-text">
+                                <%= comment.comment %>
+                            </p>
+
+
+                            <% if (comment.userId === currentUserId) { %>
+
+                                <div class="comment-actions">
+
+                                    <a
+                                        href="/comments/<%= comment.id %>/edit"
+                                    >
+                                        Edit
+                                    </a>
+
+                                    <form
+                                        action="/comments/<%= comment.id %>?_method=DELETE"
+                                        method="POST"
+                                    >
+
+                                        <button type="submit">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            <% } %>
+
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="empty-comments">
+
+                <div class="empty-comments-icon">
+                    💬
+                </div>
+
+                <h3>
+                    No comments yet
+                </h3>
+
+                <p>
+                    Be the first person to comment on this post.
+                </p>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+
+</main>
+
+</body>
+</html>

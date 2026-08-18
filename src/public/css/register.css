@@ -1,0 +1,369 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #9ac8ff 0%,
+            #4c8edb 45%,
+            #003d7c 100%
+        );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* REGISTER CONTAINER */
+
+.register-container {
+    width: 100%;
+    max-width: 520px;
+
+    padding: 40px;
+
+    color: white;
+}
+
+
+/* CARD */
+
+.register-card {
+    width: 100%;
+
+    background: transparent;
+}
+
+
+/* TITLE */
+
+.register-title {
+    text-align: center;
+
+    font-size: 40px;
+
+    font-weight: 300;
+
+    letter-spacing: 8px;
+
+    margin-bottom: 15px;
+
+    text-transform: uppercase;
+}
+
+
+/* SUBTITLE */
+
+.register-subtitle {
+    text-align: center;
+
+    font-size: 16px;
+
+    font-weight: 300;
+
+    margin-bottom: 55px;
+
+    color: rgba(255, 255, 255, 0.9);
+}
+
+
+/* FORM GROUP */
+
+.form-group {
+    margin-bottom: 35px;
+}
+
+
+/* LABEL */
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 17px;
+
+    font-weight: 400;
+
+    color: white;
+}
+
+
+/* INPUT */
+
+.form-group input {
+    width: 100%;
+
+    padding: 12px 5px;
+
+    border: none;
+
+    border-bottom: 2px solid rgba(255, 255, 255, 0.9);
+
+    outline: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 25px;
+
+    font-weight: 300;
+}
+
+
+/* PLACEHOLDER */
+
+.form-group input::placeholder {
+    color: white;
+
+    opacity: 0.9;
+}
+
+
+/* INPUT FOCUS */
+
+.form-group input:focus {
+    border-bottom-color: #06458d;
+}
+
+
+/* REGISTER BUTTON */
+
+.register-button {
+    width: 100%;
+
+    padding: 22px;
+
+    margin-top: 10px;
+
+    border: none;
+
+    background: #06458d;
+
+    color: white;
+
+    font-size: 23px;
+
+    letter-spacing: 5px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.register-button:hover {
+    background: #053a77;
+}
+
+
+/* LOGIN LINK */
+
+.login-link {
+    text-align: center;
+
+    margin-top: 28px;
+
+    font-size: 16px;
+
+    color: white;
+}
+
+
+.login-link a {
+    color: white;
+
+    font-weight: bold;
+
+    text-decoration: none;
+}
+
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+
+/* FLASH ERROR MESSAGE */
+
+.flash-error {
+    width: 100%;
+
+    padding: 14px 18px;
+
+    margin-bottom: 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    background: rgba(220, 53, 69, 0.20);
+
+    border: 1px solid rgba(255, 120, 130, 0.7);
+
+    border-radius: 6px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    animation: flashSlide 0.3s ease;
+}
+
+
+/* FLASH ICON */
+
+.flash-error-icon {
+    width: 24px;
+
+    height: 24px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #dc3545;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+
+/* FLASH ANIMATION */
+
+@keyframes flashSlide {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .register-container {
+        padding: 25px;
+    }
+
+    .register-title {
+        font-size: 28px;
+
+        letter-spacing: 5px;
+
+        margin-bottom: 12px;
+    }
+
+    .register-subtitle {
+        font-size: 14px;
+
+        margin-bottom: 40px;
+    }
+
+    .form-group {
+        margin-bottom: 28px;
+    }
+
+    .form-group label {
+        font-size: 15px;
+    }
+
+    .form-group input {
+        font-size: 20px;
+    }
+
+    .register-button {
+        font-size: 18px;
+
+        padding: 18px;
+    }
+
+    .login-link {
+        font-size: 14px;
+    }
+}
+
+/* FLASH SUCCESS MESSAGE */
+
+.flash-success {
+    width: 100%;
+
+    padding: 14px 18px;
+
+    margin-bottom: 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    background: rgba(25, 135, 84, 0.20);
+
+    border: 1px solid rgba(100, 220, 160, 0.7);
+
+    border-radius: 6px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    animation: flashSlide 0.3s ease;
+}
+
+
+/* SUCCESS ICON */
+
+.flash-success-icon {
+    width: 24px;
+
+    height: 24px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #198754;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}

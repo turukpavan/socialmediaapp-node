@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register</title>
+
+    <link rel="stylesheet" href="/css/register.css">
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <div class="register-card">
+
+            <h1 class="register-title">
+                Create Account
+            </h1>
+
+            <p class="register-subtitle">
+                Create your account to get started
+            </p>
+
+
+            <!-- SUCCESS FLASH -->
+
+            <% if (messages.success) { %>
+
+                <div class="flash-success">
+
+                    <div class="flash-success-icon">
+                        ✓
+                    </div>
+
+                    <span>
+                        <%= messages.success %>
+                    </span>
+
+                </div>
+
+            <% } %>
+
+
+            <!-- ERROR FLASH -->
+
+            <% if (messages.error) { %>
+
+                <div class="flash-error">
+
+                    <div class="flash-error-icon">
+                        !
+                    </div>
+
+                    <span>
+                        <%= messages.error %>
+                    </span>
+
+                </div>
+
+            <% } %>
+
+
+            <!-- REGISTER FORM -->
+
+            <form action="/auth/register" method="POST">
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your name"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- REGISTER BUTTON -->
+
+                <button type="submit" class="register-button">
+                    Create Account
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN LINK -->
+
+            <p class="login-link">
+
+                Already have an account?
+
+                <a href="/auth/login">
+                    Login
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

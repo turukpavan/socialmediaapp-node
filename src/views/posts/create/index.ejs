@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Create Post</title>
+
+    <link rel="stylesheet" href="/css/create-post.css">
+
+</head>
+
+
+<body>
+    <div class="create-page">
+        <!-- ================= HEADER ================= -->
+        <header class="create-header">
+            <a href="/home" class="back-button">
+                ←
+            </a>
+
+            <h1>
+                Create Post
+            </h1>
+
+        </header>
+
+        <!-- ================= CREATE POST CARD ================= -->
+
+        <div class="post-card">
+
+
+            <!-- FLASH ERROR -->
+
+            <% if (messages.error) { %>
+
+                <div class="flash-error">
+
+                    <div class="flash-icon">
+                        !
+                    </div>
+
+                    <span>
+                        <%= messages.error %>
+                    </span>
+
+                </div>
+
+            <% } %>
+
+
+            <!-- FLASH SUCCESS -->
+
+            <% if (messages.success) { %>
+
+                <div class="flash-success">
+
+                    <div class="flash-icon">
+                        ✓
+                    </div>
+
+                    <span>
+                        <%= messages.success %>
+                    </span>
+
+                </div>
+
+            <% } %>
+
+
+            <form
+                action="/posts/create"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+
+                <!-- ================= CAPTION ================= -->
+
+                <div class="caption-area">
+
+                    <textarea
+                        name="caption"
+                        id="caption"
+                        placeholder="What's happening?"
+                        maxlength="500"
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- ================= IMAGE ================= -->
+
+                <div class="post-tools">
+
+
+                    <label
+                        for="image"
+                        class="image-upload"
+                    >
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+
+                            <rect
+                                x="3"
+                                y="4"
+                                width="18"
+                                height="16"
+                                rx="2"
+                            ></rect>
+
+                            <circle
+                                cx="8.5"
+                                cy="9"
+                                r="1.5"
+                            ></circle>
+
+                            <path
+                                d="M21 15l-5-5L5 20"
+                            ></path>
+
+                        </svg>
+
+                        <span>
+                            Add photo
+                        </span>
+
+                    </label>
+
+
+                    <input
+                        type="file"
+                        name="image"
+                        id="image"
+                        accept="image/*"
+                        hidden
+                    >
+
+
+                </div>
+
+
+
+                <!-- IMAGE PREVIEW -->
+
+                <div
+                    id="imagePreviewContainer"
+                    class="image-preview-container"
+                >
+
+                    <img
+                        id="imagePreview"
+                        class="image-preview"
+                        alt="Image preview"
+                    >
+
+                    <button
+                        type="button"
+                        id="removeImage"
+                        class="remove-image"
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+
+
+                <!-- ================= LOCATION ================= -->
+
+                <div class="location-row">
+
+                    <span class="location-icon">
+                        📍
+                    </span>
+
+                    <input
+                        type="text"
+                        name="location"
+                        placeholder="Add location"
+                    >
+
+                </div>
+
+
+
+                <!-- ================= BOTTOM OPTIONS ================= -->
+
+                <div class="post-bottom">
+
+
+                    <!-- VISIBILITY -->
+
+                    <div class="visibility-wrapper">
+
+                        <span class="visibility-icon">
+                            🌎
+                        </span>
+
+                        <select
+                            name="visibility"
+                            id="visibility"
+                        >
+
+                            <option value="public">
+                                Everyone can view & reply
+                            </option>
+
+                            <option value="private">
+                                Only you can view
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- SHARE BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="share-button"
+                    >
+
+                        Share now
+
+                        <span>
+                            ↑
+                        </span>
+
+                    </button>
+
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+
+    </div>
+
+
+    <script>
+
+        const imageInput =
+            document.getElementById("image");
+
+        const imagePreview =
+            document.getElementById("imagePreview");
+
+        const imagePreviewContainer =
+            document.getElementById(
+                "imagePreviewContainer"
+            );
+
+        const removeImage =
+            document.getElementById("removeImage");
+
+
+        imageInput.addEventListener(
+            "change",
+            function () {
+
+                const file = this.files[0];
+
+                if (!file) {
+                    return;
+                }
+
+                const reader =
+                    new FileReader();
+
+                reader.onload = function (e) {
+
+                    imagePreview.src =
+                        e.target.result;
+
+                    imagePreviewContainer.style.display =
+                        "block";
+
+                };
+
+                reader.readAsDataURL(file);
+
+            }
+        );
+
+
+        removeImage.addEventListener(
+            "click",
+            function () {
+
+                imageInput.value = "";
+
+                imagePreview.src = "";
+
+                imagePreviewContainer.style.display =
+                    "none";
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Home - Social Media</title>
+
+    <link rel="stylesheet" href="/css/home.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="navbar">
+
+        <div class="navbar-inner">
+
+
+            <!-- LOGO -->
+
+            <a href="/home" class="logo">
+                Socially
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="nav-links">
+
+                <a href="/home" class="nav-link active">
+                    Home
+                </a>
+
+                <a href="/profile" class="nav-link">
+                    Profile
+                </a>
+
+                <a href="/auth/logout" class="nav-link logout">
+                    Logout
+                </a>
+
+            </nav>
+
+
+            <!-- CREATE POST -->
+
+            <a href="/posts/create" class="create-post-btn">
+
+                <span class="plus-icon">
+                    +
+                </span>
+
+                Create Post
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-container">
+
+
+        <!-- ================= FLASH SUCCESS ================= -->
+
+        <% if (messages.success) { %>
+
+            <div class="flash-message flash-success">
+
+                <div class="flash-icon">
+                    ✓
+                </div>
+
+                <span>
+                    <%= messages.success %>
+                </span>
+
+            </div>
+
+        <% } %>
+
+
+
+        <!-- ================= FLASH ERROR ================= -->
+
+        <% if (messages.error) { %>
+
+            <div class="flash-message flash-error">
+
+                <div class="flash-icon">
+                    !
+                </div>
+
+                <span>
+                    <%= messages.error %>
+                </span>
+
+            </div>
+
+        <% } %>
+
+
+
+        <!-- ================= PAGE HEADER ================= -->
+
+        <section class="feed-header">
+
+            <div>
+
+                <h1>
+                    Your Feed
+                </h1>
+
+                <p>
+                    See what's happening around you.
+                </p>
+
+            </div>
+
+
+            <a
+                href="/posts/create"
+                class="mobile-create-btn"
+            >
+                + Create Post
+            </a>
+
+        </section>
+
+
+
+        <!-- ================= POSTS ================= -->
+
+        <% if (posts && posts.length > 0) { %>
+
+
+            <section class="posts-container">
+
+
+                <% posts.forEach(post => { %>
+
+
+                    <!-- POST CARD -->
+
+                    <article class="post-card">
+
+
+                        <!-- POST HEADER -->
+
+                        <div class="post-header">
+
+
+                            <div class="post-user">
+
+
+                                <div class="avatar">
+                                    <%= post.userId %>
+                                </div>
+
+
+                                <div class="user-info">
+
+                                    <strong>
+                                        User <%= post.userId %>
+                                    </strong>
+
+                                    <span>
+                                        <%= new Date(post.createdAt).toLocaleDateString() %>
+                                    </span>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <!-- VISIBILITY -->
+
+                            <div
+                                class="visibility-badge
+                                <%= post.visibility === 'public'
+                                    ? 'public'
+                                    : 'private' %>"
+                            >
+
+                                <% if (post.visibility === "public") { %>
+
+                                    🌎 Public
+
+                                <% } else { %>
+
+                                    🔒 Private
+
+                                <% } %>
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <!-- POST IMAGE -->
+
+                        <% if (post.imageurl) { %>
+
+                            <div class="post-image-container">
+
+                         <a href="/posts/<%= post.id %>">
+
+    <img
+        src="<%= post.imageurl %>"
+        alt="Post image"
+        class="post-image"
+    >
+
+</a>
+
+                            </div>
+
+                        <% } %>
+
+
+
+                        <!-- POST CONTENT -->
+
+                        <div class="post-content">
+
+
+                            <% if (post.caption) { %>
+
+                                <p class="post-caption">
+                                    <%= post.caption %>
+                                </p>
+
+                            <% } %>
+
+
+
+                            <!-- LOCATION -->
+
+                            <% if (post.location) { %>
+
+                                <div class="post-location">
+
+                                    <span>
+                                        📍
+                                    </span>
+
+                                    <span>
+                                        <%= post.location %>
+                                    </span>
+
+                                </div>
+
+                            <% } %>
+
+
+
+                            <!-- POST ACTIONS -->
+
+                            <div class="post-actions">
+
+                                <button
+                                    type="button"
+                                    class="action-btn"
+                                >
+                                    ♡
+                                    <span>Like</span>
+                                </button>
+
+
+                             <a
+    href="/posts/<%= post.id %>"
+    class="action-btn"
+>
+    💬
+    <span>Comment</span>
+</a>
+
+
+                                <button
+                                    type="button"
+                                    class="action-btn"
+                                >
+                                    ↗
+                                    <span>Share</span>
+                                </button>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </article>
+
+
+                <% }) %>
+
+
+            </section>
+
+
+        <% } else { %>
+
+
+            <!-- ================= EMPTY STATE ================= -->
+
+            <section class="empty-state">
+
+
+                <div class="empty-icon">
+                    ✨
+                </div>
+
+
+                <h2>
+                    No posts yet
+                </h2>
+
+
+                <p>
+                    Your feed is looking a little quiet.
+                    Create your first post and share something
+                    with the community!
+                </p>
+
+
+                <a
+                    href="/posts/create"
+                    class="empty-create-btn"
+                >
+                    + Create Your First Post
+                </a>
+
+
+            </section>
+
+
+        <% } %>
+
+
+    </main>
+
+
+</body>
+
+</html>

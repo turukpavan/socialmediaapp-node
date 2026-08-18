@@ -1,0 +1,875 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef5ff 0%,
+            #f7faff 50%,
+            #e7f0ff 100%
+        );
+
+    color: #17233f;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    width: 100%;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e4e9f2;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+}
+
+.navbar-inner {
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 18px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+}
+
+
+/* LOGO */
+
+.logo {
+    color: #164c91;
+
+    font-size: 26px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    letter-spacing: 1px;
+}
+
+
+/* NAV LINKS */
+
+.nav-links {
+    display: flex;
+
+    align-items: center;
+
+    gap: 28px;
+
+    margin-left: auto;
+}
+
+.nav-link {
+    color: #68748a;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    transition: 0.2s;
+}
+
+.nav-link:hover {
+    color: #164c91;
+}
+
+.nav-link.active {
+    color: #164c91;
+
+    font-weight: 600;
+}
+
+.nav-link.logout:hover {
+    color: #dc3545;
+}
+
+
+/* CREATE POST BUTTON */
+
+.create-post-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 11px 18px;
+
+    background: #164c91;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+.create-post-btn:hover {
+    background: #0e3c76;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.post-detail-container {
+    width: 100%;
+
+    max-width: 760px;
+
+    margin: 40px auto;
+
+    padding: 0 20px 60px;
+}
+
+
+/* =========================================================
+   FLASH MESSAGES
+========================================================= */
+
+.flash-message {
+    width: 100%;
+
+    padding: 14px 18px;
+
+    margin-bottom: 20px;
+
+    border-radius: 8px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 14px;
+
+    animation: flashSlide 0.3s ease;
+}
+
+.flash-message.success {
+    background: #edf9f1;
+
+    border: 1px solid #b8e5c5;
+
+    color: #176b35;
+}
+
+.flash-message.error {
+    background: #fff0f1;
+
+    border: 1px solid #f1b8bd;
+
+    color: #a51f2d;
+}
+
+
+/* =========================================================
+   POST CARD
+========================================================= */
+
+.post-card {
+    background: white;
+
+    border: 1px solid #e3e8f0;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 20px rgba(24, 55, 95, 0.07);
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   POST HEADER
+========================================================= */
+
+.post-header {
+    padding: 18px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+.post-user {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+/* AVATAR */
+
+.avatar {
+    width: 46px;
+
+    height: 46px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #438fe0,
+            #164c91
+        );
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 18px;
+
+    font-weight: 600;
+}
+
+
+/* USER INFORMATION */
+
+.user-info {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.user-info strong {
+    color: #17233f;
+
+    font-size: 15px;
+}
+
+.user-info span {
+    color: #8a94a6;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   VISIBILITY
+========================================================= */
+
+.visibility-badge {
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background: #f1f6ff;
+
+    color: #3169bd;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   POST IMAGE
+========================================================= */
+
+.post-image-container {
+    width: 100%;
+
+    background: #f3f5f8;
+}
+
+.post-image {
+    width: 100%;
+
+    max-height: 600px;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   POST CONTENT
+========================================================= */
+
+.post-content {
+    padding: 20px;
+}
+
+.post-caption {
+    color: #28354d;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    margin-bottom: 15px;
+}
+
+.post-location {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    color: #738097;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   COMMENTS SECTION
+========================================================= */
+
+.comments-section {
+    background: white;
+
+    border: 1px solid #e3e8f0;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 5px 20px rgba(24, 55, 95, 0.06);
+
+    overflow: hidden;
+}
+
+
+/* COMMENTS HEADER */
+
+.comments-header {
+    padding: 20px 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f5f9ff,
+            #edf4fd
+        );
+
+    border-bottom: 1px solid #e1e7ef;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.comments-header h2 {
+    color: #1b2d4c;
+
+    font-size: 20px;
+
+    font-weight: 600;
+}
+
+.comments-header span {
+    min-width: 27px;
+
+    height: 27px;
+
+    padding: 0 8px;
+
+    border-radius: 50px;
+
+    background: #164c91;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   ADD COMMENT FORM
+========================================================= */
+
+.comment-form {
+    padding: 20px;
+
+    border-bottom: 1px solid #e8ecf2;
+}
+
+.comment-form textarea {
+    width: 100%;
+
+    min-height: 100px;
+
+    resize: vertical;
+
+    padding: 15px;
+
+    border: 1px solid #d6dce5;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #27364f;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    transition: 0.2s;
+}
+
+.comment-form textarea::placeholder {
+    color: #9ca5b4;
+}
+
+.comment-form textarea:focus {
+    border-color: #4d8ed8;
+
+    box-shadow:
+        0 0 0 3px rgba(77, 142, 216, 0.12);
+}
+
+
+/* COMMENT FORM FOOTER */
+
+.comment-form-footer {
+    margin-top: 12px;
+
+    display: flex;
+
+    justify-content: flex-end;
+}
+
+
+/* POST COMMENT BUTTON */
+
+.comment-submit {
+    border: none;
+
+    padding: 11px 25px;
+
+    border-radius: 7px;
+
+    background: #164c91;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.comment-submit:hover {
+    background: #0e3c76;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   COMMENT LIST
+========================================================= */
+
+.comments-list {
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+/* =========================================================
+   COMMENT CARD
+========================================================= */
+
+.comment-card {
+    padding: 20px;
+
+    display: flex;
+
+    gap: 14px;
+
+    border-bottom: 1px solid #edf0f4;
+
+    transition: 0.2s;
+}
+
+.comment-card:last-child {
+    border-bottom: none;
+}
+
+.comment-card:hover {
+    background: #fafcff;
+}
+
+
+/* COMMENT AVATAR */
+
+.comment-avatar {
+    width: 40px;
+
+    height: 40px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8dbcf0,
+            #3979bd
+        );
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 15px;
+
+    font-weight: 600;
+}
+
+
+/* COMMENT BODY */
+
+.comment-body {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+/* COMMENT TOP */
+
+.comment-top {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 7px;
+}
+
+.comment-top strong {
+    color: #1d2c44;
+
+    font-size: 14px;
+}
+
+.comment-top span {
+    color: #9aa3b1;
+
+    font-size: 11px;
+}
+
+
+/* COMMENT TEXT */
+
+.comment-text {
+    color: #596579;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   COMMENT ACTIONS
+========================================================= */
+
+.comment-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 10px;
+}
+
+.comment-actions a {
+    color: #3977c2;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.comment-actions a:hover {
+    text-decoration: underline;
+}
+
+.comment-actions form {
+    margin: 0;
+}
+
+.comment-actions button {
+    border: none;
+
+    padding: 0;
+
+    background: transparent;
+
+    color: #dc3545;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.comment-actions button:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   EMPTY COMMENTS
+========================================================= */
+
+.empty-comments {
+    padding: 55px 25px;
+
+    text-align: center;
+}
+
+.empty-comments-icon {
+    width: 58px;
+
+    height: 58px;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    background: #edf4fd;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+.empty-comments h3 {
+    color: #27364f;
+
+    font-size: 17px;
+
+    margin-bottom: 8px;
+}
+
+.empty-comments p {
+    color: #8a94a5;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes flashSlide {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .navbar-inner {
+        padding: 15px;
+
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-link {
+        font-size: 13px;
+    }
+
+    .create-post-btn {
+        display: none;
+    }
+
+    .post-detail-container {
+        margin: 20px auto;
+
+        padding: 0 12px 40px;
+    }
+
+    .post-header {
+        padding: 15px;
+    }
+
+    .post-content {
+        padding: 16px;
+    }
+
+    .comment-form {
+        padding: 15px;
+    }
+
+    .comment-card {
+        padding: 16px;
+    }
+
+    .visibility-badge {
+        font-size: 10px;
+
+        padding: 6px 8px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .navbar-inner {
+        justify-content: space-between;
+    }
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-link {
+        font-size: 12px;
+    }
+
+    .nav-link.logout {
+        display: none;
+    }
+
+    .post-header {
+        align-items: flex-start;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .user-info strong {
+        font-size: 14px;
+    }
+
+    .post-caption {
+        font-size: 14px;
+    }
+
+    .comments-header h2 {
+        font-size: 18px;
+    }
+
+    .comment-top {
+        flex-wrap: wrap;
+
+        gap: 5px;
+    }
+
+    .comment-form textarea {
+        min-height: 85px;
+    }
+}
