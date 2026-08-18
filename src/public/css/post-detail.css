@@ -873,3 +873,99 @@ body {
         min-height: 85px;
     }
 }
+
+/* ================= POST ACTIONS ================= */
+
+.post-header-right {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.post-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+.edit-post-btn,
+.delete-post-btn {
+    padding: 7px 11px;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+
+.edit-post-btn {
+    background: #eaf3ff;
+
+    color: #06458d;
+
+    border: 1px solid #cfe2ff;
+}
+
+
+.edit-post-btn:hover {
+    background: #dcecff;
+}
+
+
+.delete-post-btn {
+    background: #fff1f2;
+
+    color: #dc3545;
+
+    border: 1px solid #fecdd3;
+}
+
+
+.delete-post-btn:hover {
+    background: #ffe4e6;
+}
+
+
+.delete-post-form {
+    margin: 0;
+
+    padding: 0;
+}
+@media (max-width: 600px) {
+
+    .post-header-right {
+        align-items: flex-end;
+
+        flex-direction: column;
+
+        gap: 8px;
+    }
+
+
+    .post-actions {
+        gap: 5px;
+    }
+
+
+    .edit-post-btn,
+    .delete-post-btn {
+        padding: 6px 9px;
+
+        font-size: 11px;
+    }
+
+}

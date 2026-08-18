@@ -1,4 +1,4 @@
-const { Comment } = require("../models");
+const { Comment, User} = require("../models");
 
 const createComment = async (postId, userId, comment) => {
 
@@ -48,4 +48,32 @@ const deleteComment = async (commentId, userId) => {
 
     await comment.destroy();
 };
-module.exports = {createComment, updateComment, deleteComment}
+
+const getCommentById = async (commentId, userId) => {
+
+    const comment = await Comment.findOne({
+        where: {
+            id: commentId,
+            userId: userId
+        },
+
+        include: [
+            {
+                model: User,
+                as: "user",
+                attributes: [
+                    "id",
+                    "name"
+                ]
+            }
+        ]
+    });
+
+    if (!comment) {
+        throw new Error("Comment not found");
+    }
+
+    return comment;
+};
+
+module.exports = {createComment, updateComment, deleteComment, getCommentById}

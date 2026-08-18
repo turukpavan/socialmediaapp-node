@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Edit Comment - Socially</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/comment-update.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="navbar">
+
+        <div class="navbar-inner">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="/"
+                class="logo"
+            >
+                Socially
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="nav-links">
+
+                <a
+                    href="/"
+                    class="nav-link"
+                >
+                    Home
+                </a>
+
+
+                <a
+                    href="/auth/logout"
+                    class="nav-link logout"
+                >
+                    Logout
+                </a>
+
+            </nav>
+
+
+            <!-- CREATE POST -->
+
+            <a
+                href="/posts/create"
+                class="create-post-btn"
+            >
+
+                <span class="plus-icon">
+                    +
+                </span>
+
+                Create Post
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-container">
+
+
+        <!-- ================= FLASH SUCCESS ================= -->
+
+        <% if (messages.success) { %>
+
+            <div class="flash-message flash-success">
+
+                <div class="flash-icon">
+                    ✓
+                </div>
+
+                <span>
+                    <%= messages.success %>
+                </span>
+
+            </div>
+
+        <% } %>
+
+
+
+        <!-- ================= FLASH ERROR ================= -->
+
+        <% if (messages.error) { %>
+
+            <div class="flash-message flash-error">
+
+                <div class="flash-icon">
+                    !
+                </div>
+
+                <span>
+                    <%= messages.error %>
+                </span>
+
+            </div>
+
+        <% } %>
+
+
+
+        <!-- ================= UPDATE COMMENT CARD ================= -->
+
+        <section class="comment-card">
+
+
+            <!-- HEADER -->
+
+            <div class="comment-card-header">
+
+                <div class="edit-icon">
+                    ✎
+                </div>
+
+                <div>
+
+                    <h1>
+                        Edit Comment
+                    </h1>
+
+                    <p>
+                        Update your comment below.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= COMMENT FORM ================= -->
+
+            <form
+                action="/posts/comments/<%= comment.id %>/edit"
+                method="POST"
+                class="comment-form"
+            >
+
+
+                <!-- METHOD OVERRIDE -->
+
+                <input
+                    type="hidden"
+                    name="_method"
+                    value="PUT"
+                >
+
+
+                <!-- COMMENT -->
+
+                <div class="form-group">
+
+                    <label for="comment">
+                        Your Comment
+                    </label>
+
+
+                    <textarea
+                        id="comment"
+                        name="comment"
+                        class="comment-input"
+                        placeholder="Write your comment..."
+                        required
+                    ><%= comment.comment %></textarea>
+
+                </div>
+
+
+
+                <!-- ================= BUTTONS ================= -->
+
+                <div class="form-actions">
+
+
+                    <a
+                        href="/posts/<%= comment.postId %>"
+                        class="cancel-btn"
+                    >
+                        Cancel
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="update-btn"
+                    >
+                        Update Comment
+                    </button>
+
+                </div>
+
+
+            </form>
+
+
+        </section>
+
+
+    </main>
+
+
+</body>
+
+</html>

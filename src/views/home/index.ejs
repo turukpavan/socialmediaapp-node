@@ -12,8 +12,424 @@
 
     <title>Home - Social Media</title>
 
-    <link rel="stylesheet" href="/css/home.css">
+    <link
+        rel="stylesheet"
+        href="/css/home.css"
+    >
 
+   <style>
+
+/* =====================================================
+   COMMENTS SECTION
+===================================================== */
+
+.comments-section {
+    display: none;
+
+    width: 100%;
+
+    margin-top: 18px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #e5e7eb;
+
+    text-align: left;
+}
+
+
+.comments-section.show {
+    display: block;
+}
+
+
+/* =====================================================
+   COMMENTS HEADER
+===================================================== */
+
+.comments-header {
+    margin: 0 0 14px 0;
+
+    padding: 0;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    color: #111827;
+
+    text-align: left;
+}
+
+
+/* =====================================================
+   COMMENTS LIST
+===================================================== */
+
+.comments-list {
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin: 0 0 16px 0;
+
+    padding: 0;
+}
+
+
+/* =====================================================
+   SINGLE COMMENT
+===================================================== */
+
+.comment-item {
+    width: 100%;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding: 10px 12px;
+
+    background: #f8fafc;
+
+    border-radius: 8px;
+
+    text-align: left;
+}
+
+
+/* =====================================================
+   COMMENT AVATAR
+===================================================== */
+
+.comment-avatar {
+    width: 34px;
+
+    height: 34px;
+
+    min-width: 34px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #9ac8ff,
+            #06458d
+        );
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   COMMENT BODY
+===================================================== */
+
+.comment-body {
+    flex: 1;
+
+    min-width: 0;
+
+    text-align: left;
+}
+
+
+/* =====================================================
+   COMMENT USER + DATE
+===================================================== */
+
+.comment-top {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 0 0 4px 0;
+
+    padding: 0;
+
+    text-align: left;
+}
+
+
+.comment-user {
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #111827;
+}
+
+
+.comment-date {
+    font-size: 11px;
+
+    color: #9ca3af;
+}
+
+
+/* =====================================================
+   COMMENT TEXT
+===================================================== */
+
+.comment-text {
+    margin: 0;
+
+    padding: 0;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    color: #374151;
+
+    text-align: left;
+
+    /*
+       Do NOT use pre-wrap here.
+       It prevents unwanted spaces/new lines.
+    */
+    white-space: normal;
+
+    word-break: break-word;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   COMMENT ACTIONS
+===================================================== */
+
+.comment-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 6px 0 0 0;
+
+    padding: 0;
+
+    text-align: left;
+}
+
+
+.comment-action {
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+
+.comment-edit {
+    color: #06458d;
+}
+
+
+.comment-delete {
+    color: #dc3545;
+}
+
+
+.comment-edit:hover,
+.comment-delete:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   NO COMMENTS
+===================================================== */
+
+.no-comments {
+    margin: 0 0 14px 0;
+
+    padding: 8px 0;
+
+    font-size: 13px;
+
+    color: #9ca3af;
+
+    text-align: left;
+}
+
+
+/* =====================================================
+   CREATE COMMENT FORM
+===================================================== */
+
+.comment-form {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 0;
+
+    padding: 0;
+
+    text-align: left;
+}
+
+
+/* =====================================================
+   COMMENT INPUT
+===================================================== */
+
+.comment-input {
+    flex: 1;
+
+    min-width: 0;
+
+    height: 40px;
+
+    padding: 9px 12px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #1f2937;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition: 0.2s;
+}
+
+
+.comment-input::placeholder {
+    color: #9ca3af;
+}
+
+
+.comment-input:focus {
+    border-color: #06458d;
+
+    box-shadow:
+        0 0 0 2px rgba(6, 69, 141, 0.08);
+}
+
+
+/* =====================================================
+   COMMENT BUTTON
+===================================================== */
+
+.comment-submit-btn {
+    height: 40px;
+
+    padding: 0 15px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #06458d;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    white-space: nowrap;
+}
+
+
+.comment-submit-btn:hover {
+    background: #053a77;
+}
+
+
+/* =====================================================
+   DELETE FORM
+===================================================== */
+
+.delete-comment-form {
+    display: inline;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .comment-item {
+        padding: 9px 10px;
+    }
+
+
+    .comment-form {
+        align-items: stretch;
+
+        flex-direction: column;
+
+        gap: 8px;
+    }
+
+
+    .comment-input {
+        width: 100%;
+    }
+
+
+    .comment-submit-btn {
+        width: 100%;
+    }
+
+}
+
+</style>
 </head>
 
 
@@ -29,7 +445,10 @@
 
             <!-- LOGO -->
 
-            <a href="/home" class="logo">
+            <a
+                href="/"
+                class="logo"
+            >
                 Socially
             </a>
 
@@ -38,15 +457,16 @@
 
             <nav class="nav-links">
 
-                <a href="/home" class="nav-link active">
+                <a
+                    href="/"
+                    class="nav-link active"
+                >
                     Home
                 </a>
-
-                <a href="/profile" class="nav-link">
-                    Profile
-                </a>
-
-                <a href="/auth/logout" class="nav-link logout">
+                <a
+                    href="/auth/logout"
+                    class="nav-link logout"
+                >
                     Logout
                 </a>
 
@@ -55,7 +475,10 @@
 
             <!-- CREATE POST -->
 
-            <a href="/posts/create" class="create-post-btn">
+            <a
+                href="/posts/create"
+                class="create-post-btn"
+            >
 
                 <span class="plus-icon">
                     +
@@ -155,12 +578,12 @@
                 <% posts.forEach(post => { %>
 
 
-                    <!-- POST CARD -->
+                    <!-- ================= POST CARD ================= -->
 
                     <article class="post-card">
 
 
-                        <!-- POST HEADER -->
+                        <!-- ================= POST HEADER ================= -->
 
                         <div class="post-header">
 
@@ -169,18 +592,32 @@
 
 
                                 <div class="avatar">
-                                    <%= post.userId %>
+
+                                    <%= post.user?.name
+                                        ? post.user.name.charAt(0).toUpperCase()
+                                        : post.userId
+                                    %>
+
                                 </div>
 
 
                                 <div class="user-info">
 
                                     <strong>
-                                        User <%= post.userId %>
+
+                                        <%= post.user?.name
+                                            || `User ${post.userId}`
+                                        %>
+
                                     </strong>
 
+
                                     <span>
-                                        <%= new Date(post.createdAt).toLocaleDateString() %>
+
+                                        <%= new Date(
+                                            post.createdAt
+                                        ).toLocaleDateString() %>
+
                                     </span>
 
                                 </div>
@@ -189,7 +626,8 @@
                             </div>
 
 
-                            <!-- VISIBILITY -->
+
+                            <!-- ================= VISIBILITY ================= -->
 
                             <div
                                 class="visibility-badge
@@ -198,7 +636,9 @@
                                     : 'private' %>"
                             >
 
-                                <% if (post.visibility === "public") { %>
+                                <% if (
+                                    post.visibility === "public"
+                                ) { %>
 
                                     🌎 Public
 
@@ -215,21 +655,23 @@
 
 
 
-                        <!-- POST IMAGE -->
+                        <!-- ================= POST IMAGE ================= -->
 
                         <% if (post.imageurl) { %>
 
                             <div class="post-image-container">
 
-                         <a href="/posts/<%= post.id %>">
+                                <a
+                                    href="/posts/<%= post.id %>"
+                                >
 
-    <img
-        src="<%= post.imageurl %>"
-        alt="Post image"
-        class="post-image"
-    >
+                                    <img
+                                        src="<%= post.imageurl %>"
+                                        alt="Post image"
+                                        class="post-image"
+                                    >
 
-</a>
+                                </a>
 
                             </div>
 
@@ -237,15 +679,19 @@
 
 
 
-                        <!-- POST CONTENT -->
+                        <!-- ================= POST CONTENT ================= -->
 
                         <div class="post-content">
 
 
+                            <!-- CAPTION -->
+
                             <% if (post.caption) { %>
 
                                 <p class="post-caption">
+
                                     <%= post.caption %>
+
                                 </p>
 
                             <% } %>
@@ -272,35 +718,289 @@
 
 
 
-                            <!-- POST ACTIONS -->
+                            <!-- ================= POST ACTIONS ================= -->
 
                             <div class="post-actions">
 
+
+                                <!-- LIKE -->
+
                                 <button
                                     type="button"
                                     class="action-btn"
                                 >
+
                                     ♡
-                                    <span>Like</span>
+
+                                    <span>
+                                        Like
+                                    </span>
+
                                 </button>
 
 
-                             <a
-    href="/posts/<%= post.id %>"
-    class="action-btn"
->
-    💬
-    <span>Comment</span>
-</a>
 
+                                <!-- COMMENT -->
+
+                                <button
+                                    type="button"
+                                    class="action-btn comment-toggle-btn"
+                                    data-post-id="<%= post.id %>"
+                                >
+
+                                    💬
+
+                                    <span>
+                                        Comment
+                                    </span>
+
+                                </button>
+
+
+
+                                <!-- SHARE -->
 
                                 <button
                                     type="button"
                                     class="action-btn"
                                 >
+
                                     ↗
-                                    <span>Share</span>
+
+                                    <span>
+                                        Share
+                                    </span>
+
                                 </button>
+
+
+                            </div>
+
+
+
+                            <!-- =====================================================
+                                 COMMENTS SECTION
+                                 Initially hidden
+                            ====================================================== -->
+
+                            <div
+                                class="comments-section"
+                                id="comments-<%= post.id %>"
+                            >
+
+
+                                <!-- COMMENTS HEADER -->
+
+                                <div class="comments-header">
+
+                                    <strong>
+                                        Comments
+                                    </strong>
+
+                                </div>
+
+
+
+                                <!-- ================= COMMENTS LIST ================= -->
+
+                                <div class="comments-list">
+
+
+                                    <% if (
+                                        post.comments &&
+                                        post.comments.length > 0
+                                    ) { %>
+
+
+                                        <% post.comments.forEach(comment => { %>
+
+
+                                            <!-- COMMENT -->
+
+                                            <div class="comment-item">
+
+
+                                                <!-- AVATAR -->
+
+                                                <div class="comment-avatar">
+
+                                                    <%= comment.user?.name
+                                                        ? comment.user.name
+                                                            .charAt(0)
+                                                            .toUpperCase()
+                                                        : "U"
+                                                    %>
+
+                                                </div>
+
+
+
+                                                <!-- COMMENT BODY -->
+
+                                                <div class="comment-body">
+
+
+                                                    <!-- USER + DATE -->
+
+                                                    <div class="comment-top">
+
+
+                                                        <strong
+                                                            class="comment-user"
+                                                        >
+
+                                                            <%= comment.user?.name
+                                                                || `User ${comment.userId}`
+                                                            %>
+
+                                                        </strong>
+
+
+                                                        <span
+                                                            class="comment-date"
+                                                        >
+
+                                                            <%= new Date(
+                                                                comment.createdAt
+                                                            ).toLocaleDateString() %>
+
+                                                        </span>
+
+
+                                                    </div>
+
+
+
+                                                    <!-- COMMENT TEXT -->
+
+                                                    <p class="comment-text">
+
+                                                        <%= comment.comment %>
+
+                                                    </p>
+
+
+
+                                                    <!-- ================= USER ACTIONS ================= -->
+
+                                                    <% if (
+                                                        Number(comment.userId) ===
+                                                        Number(currentUserId)
+                                                    ) { %>
+
+
+                                                        <div
+                                                            class="comment-actions"
+                                                        >
+
+
+                                                            <!-- EDIT -->
+
+                                                            <a
+                                                                href="/posts/comments/<%= comment.id %>/edit"
+                                                                class="comment-action comment-edit"
+                                                            >
+
+                                                                Edit
+
+                                                            </a>
+
+
+
+                                                            <!-- DELETE -->
+
+                                                            <form
+                                                                action="/posts/comments/<%= comment.id %>?postId=<%= post.id %>"
+                                                                method="POST"
+                                                                class="delete-comment-form"
+                                                                onsubmit="return confirm('Are you sure you want to delete this comment?');"
+                                                            >
+
+                                                                <input
+                                                                    type="hidden"
+                                                                    name="_method"
+                                                                    value="DELETE"
+                                                                >
+
+
+                                                                <button
+                                                                    type="submit"
+                                                                    class="comment-action comment-delete"
+                                                                >
+
+                                                                    Delete
+
+                                                                </button>
+
+                                                            </form>
+
+
+                                                        </div>
+
+
+                                                    <% } %>
+
+
+                                                </div>
+
+
+                                            </div>
+
+
+                                        <% }) %>
+
+
+                                    <% } else { %>
+
+
+                                        <!-- NO COMMENTS -->
+
+                                        <p class="no-comments">
+
+                                            No comments yet.
+                                            Be the first to comment!
+
+                                        </p>
+
+
+                                    <% } %>
+
+
+                                </div>
+
+
+
+                                <!-- ================= CREATE COMMENT ================= -->
+
+                                <form
+                                    action="/posts/<%= post.id %>/comments"
+                                    method="POST"
+                                    class="comment-form"
+                                >
+
+
+                                    <input
+                                        type="text"
+                                        name="comment"
+                                        class="comment-input"
+                                        placeholder="Write a comment..."
+                                        autocomplete="off"
+                                        required
+                                    >
+
+
+                                    <button
+                                        type="submit"
+                                        class="comment-submit-btn"
+                                    >
+
+                                        Comment
+
+                                    </button>
+
+
+                                </form>
+
 
                             </div>
 
@@ -357,6 +1057,70 @@
 
 
     </main>
+
+
+
+    <!-- =====================================================
+         COMMENT TOGGLE JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const commentButtons =
+                    document.querySelectorAll(
+                        ".comment-toggle-btn"
+                    );
+
+
+                commentButtons.forEach(
+                    function (button) {
+
+                        button.addEventListener(
+                            "click",
+                            function () {
+
+                                const postId =
+                                    this.dataset.postId;
+
+
+                                const commentSection =
+                                    document.getElementById(
+                                        `comments-${postId}`
+                                    );
+
+
+                                if (
+                                    commentSection.classList.contains(
+                                        "show"
+                                    )
+                                ) {
+
+                                    commentSection.classList.remove(
+                                        "show"
+                                    );
+
+                                } else {
+
+                                    commentSection.classList.add(
+                                        "show"
+                                    );
+
+                                }
+
+                            }
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
 
 
 </body>

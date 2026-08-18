@@ -1,0 +1,626 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #f4f7fb;
+
+    color: #1f2937;
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.navbar {
+    width: 100%;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+}
+
+
+.navbar-inner {
+    width: 100%;
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 15px 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+
+/* LOGO */
+
+.logo {
+    font-size: 27px;
+
+    font-weight: 700;
+
+    letter-spacing: -1px;
+
+    text-decoration: none;
+
+    color: #06458d;
+}
+
+
+/* NAVIGATION */
+
+.nav-links {
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    margin-left: auto;
+}
+
+
+.nav-link {
+    text-decoration: none;
+
+    color: #6b7280;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    transition: 0.2s;
+}
+
+
+.nav-link:hover {
+    color: #06458d;
+}
+
+
+.nav-link.active {
+    color: #06458d;
+
+    font-weight: 700;
+}
+
+
+.logout:hover {
+    color: #dc3545;
+}
+
+
+/* CREATE POST */
+
+.create-post-btn {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 11px 18px;
+
+    background: #06458d;
+
+    color: white;
+
+    border-radius: 7px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+
+.create-post-btn:hover {
+    background: #053a77;
+
+    transform: translateY(-1px);
+}
+
+
+.plus-icon {
+    font-size: 19px;
+
+    line-height: 1;
+}
+
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main-container {
+    width: 100%;
+
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    padding: 45px 20px 60px;
+}
+
+
+
+/* =====================================================
+   FLASH MESSAGES
+===================================================== */
+
+.flash-message {
+    width: 100%;
+
+    padding: 14px 18px;
+
+    margin-bottom: 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    animation: flashSlide 0.3s ease;
+}
+
+
+.flash-success {
+    background: rgba(25, 135, 84, 0.10);
+
+    border: 1px solid rgba(25, 135, 84, 0.35);
+
+    color: #146c43;
+}
+
+
+.flash-error {
+    background: rgba(220, 53, 69, 0.10);
+
+    border: 1px solid rgba(220, 53, 69, 0.35);
+
+    color: #b42318;
+}
+
+
+.flash-icon {
+    width: 24px;
+
+    height: 24px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border-radius: 50%;
+
+    color: white;
+
+    font-weight: bold;
+}
+
+
+.flash-success .flash-icon {
+    background: #198754;
+}
+
+
+.flash-error .flash-icon {
+    background: #dc3545;
+}
+
+
+@keyframes flashSlide {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+
+
+/* =====================================================
+   COMMENT CARD
+===================================================== */
+
+.comment-card {
+    width: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 14px;
+
+    padding: 32px;
+
+    box-shadow:
+        0 5px 20px rgba(
+            0,
+            0,
+            0,
+            0.05
+        );
+}
+
+
+
+/* =====================================================
+   CARD HEADER
+===================================================== */
+
+.comment-card-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+
+.edit-icon {
+    width: 48px;
+
+    height: 48px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #eaf3ff;
+
+    color: #06458d;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 23px;
+}
+
+
+.comment-card-header h1 {
+    font-size: 25px;
+
+    color: #111827;
+
+    margin-bottom: 5px;
+}
+
+
+.comment-card-header p {
+    font-size: 14px;
+
+    color: #6b7280;
+}
+
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.comment-form {
+    width: 100%;
+}
+
+
+.form-group {
+    width: 100%;
+
+    margin-bottom: 25px;
+}
+
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #374151;
+}
+
+
+
+/* =====================================================
+   TEXTAREA
+===================================================== */
+
+.comment-input {
+    width: 100%;
+
+    min-height: 150px;
+
+    padding: 14px 15px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    resize: vertical;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    color: #1f2937;
+
+    background: #ffffff;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+
+.comment-input::placeholder {
+    color: #9ca3af;
+}
+
+
+.comment-input:focus {
+    border-color: #06458d;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(
+            6,
+            69,
+            141,
+            0.10
+        );
+}
+
+
+
+/* =====================================================
+   FORM ACTIONS
+===================================================== */
+
+.form-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+
+/* CANCEL */
+
+.cancel-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 11px 20px;
+
+    border-radius: 7px;
+
+    background: #f1f3f5;
+
+    color: #495057;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+
+.cancel-btn:hover {
+    background: #e5e7eb;
+
+    color: #374151;
+}
+
+
+
+/* UPDATE */
+
+.update-btn {
+    border: none;
+
+    padding: 11px 20px;
+
+    border-radius: 7px;
+
+    background: #06458d;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.update-btn:hover {
+    background: #053a77;
+
+    transform: translateY(-1px);
+}
+
+
+.update-btn:active {
+    transform: translateY(0);
+}
+
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .navbar-inner {
+        padding: 13px 17px;
+
+        gap: 15px;
+    }
+
+
+    .logo {
+        font-size: 23px;
+    }
+
+
+    .nav-links {
+        gap: 14px;
+    }
+
+
+    .nav-link {
+        font-size: 13px;
+    }
+
+
+    .create-post-btn {
+        display: none;
+    }
+
+
+    .main-container {
+        padding: 30px 15px 50px;
+    }
+
+
+    .comment-card {
+        padding: 24px 20px;
+    }
+
+
+    .comment-card-header h1 {
+        font-size: 22px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .nav-links .nav-link:nth-child(2) {
+        display: none;
+    }
+
+
+    .comment-card {
+        padding: 22px 17px;
+
+        border-radius: 11px;
+    }
+
+
+    .comment-card-header {
+        gap: 11px;
+
+        margin-bottom: 24px;
+    }
+
+
+    .edit-icon {
+        width: 42px;
+
+        height: 42px;
+
+        font-size: 20px;
+    }
+
+
+    .comment-card-header h1 {
+        font-size: 20px;
+    }
+
+
+    .comment-card-header p {
+        font-size: 13px;
+    }
+
+
+    .form-actions {
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+    }
+
+
+    .cancel-btn,
+    .update-btn {
+        width: 100%;
+
+        text-align: center;
+    }
+
+}

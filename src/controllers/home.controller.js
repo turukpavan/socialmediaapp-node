@@ -1,10 +1,22 @@
-const postService = require("../services/posts.service.js")
-exports.showHome = async(req,res)=>{
+const postService = require("../services/posts.service");
+
+exports.showHome = async (req, res) => {
+
     try {
-        const posts = await postService.getAllPosts(req.user.userId);
-        res.render("home/index",{posts})
+
+        const posts = await postService.getAllPosts(
+            req.user.userId
+        );
+
+        return res.render("home/index", {
+            posts,
+            currentUserId: req.user.userId
+        });
+
     } catch (error) {
-          req.flash("error", error.message);
-            return res.redirect("/");
+
+        req.flash("error", error.message);
+
+        return res.redirect("/");
     }
-}
+};

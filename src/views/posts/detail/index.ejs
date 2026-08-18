@@ -19,19 +19,14 @@
 <body>
 
 <header class="navbar">
-
     <div class="navbar-inner">
-
-        <a href="/home" class="logo">
+        <a href="/" class="logo">
             Socially
         </a>
-
         <nav class="nav-links">
-
-            <a href="/home" class="nav-link">
+            <a href="/" class="nav-link">
                 Home
             </a>
-
             <a href="/profile" class="nav-link">
                 Profile
             </a>
@@ -121,19 +116,51 @@
             </div>
 
 
-            <div class="visibility-badge">
+  <div class="post-header-right">
 
-                <% if (post.visibility === "public") { %>
+    <div class="visibility-badge">
 
-                    🌎 Public
+        <% if (post.visibility === "public") { %>
 
-                <% } else { %>
+            🌎 Public
 
-                    🔒 Private
+        <% } else { %>
 
-                <% } %>
+            🔒 Private
 
-            </div>
+        <% } %>
+
+    </div>
+
+
+    <% if (post.userId === currentUserId) { %>
+
+        <div class="post-actions">
+
+            <a
+                href="/posts/<%= post.id %>/edit"
+                class="edit-post-btn"
+            >
+                ✎ Edit
+            </a>
+            <form
+                action="/posts/<%= post.id %>/delete"
+                method="POST"
+                class="delete-post-form"
+                onsubmit="return confirm('Are you sure you want to delete this post?');"
+            >
+                <button
+                    type="submit"
+                    class="delete-post-btn"
+                >
+                    🗑 Delete
+                </button>
+
+            </form>
+        </div>
+    <% } %>
+
+</div>
 
         </div>
 
@@ -272,13 +299,13 @@
                                 <div class="comment-actions">
 
                                     <a
-                                        href="/comments/<%= comment.id %>/edit"
+                                        href="/posts/comments/<%= comment.id %>/edit"
                                     >
                                         Edit
                                     </a>
 
                                     <form
-                                        action="/comments/<%= comment.id %>?_method=DELETE"
+                                        action="/posts/comments/<%= comment.id %>"
                                         method="POST"
                                     >
 

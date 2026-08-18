@@ -26,7 +26,21 @@ exports.login = async (req, res) => {
         return res.redirect("/auth/login");
     }
 };
+exports.logout = async (req, res) => {
 
+    res.clearCookie("accessToken", {
+        httpOnly: true,
+        secure: false,
+        sameSite: "lax"
+    });
+
+    req.flash(
+        "success",
+        "Logged out successfully"
+    );
+
+    return res.redirect("/auth/login");
+};
 exports.showRegister = async (req, res) =>{
     res.render("auth/register/index")
 }

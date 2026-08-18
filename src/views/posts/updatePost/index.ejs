@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Edit Post - Socially</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/post-update.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="navbar">
+
+    <div class="navbar-inner">
+
+
+        <!-- LOGO -->
+
+        <a
+            href="/"
+            class="logo"
+        >
+            Socially
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="nav-links">
+
+            <a
+                href="/"
+                class="nav-link"
+            >
+                Home
+            </a>
+            <a
+                href="/auth/logout"
+                class="nav-link logout"
+            >
+                Logout
+            </a>
+
+        </nav>
+
+
+        <!-- CREATE POST -->
+
+        <a
+            href="/posts/create"
+            class="create-post-btn"
+        >
+            + Create Post
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main-container">
+
+
+    <!-- ================= FLASH SUCCESS ================= -->
+
+    <% if (messages.success) { %>
+
+        <div class="flash-message success">
+
+            <div class="flash-icon">
+                ✓
+            </div>
+
+            <span>
+                <%= messages.success %>
+            </span>
+
+        </div>
+
+    <% } %>
+
+
+
+    <!-- ================= FLASH ERROR ================= -->
+
+    <% if (messages.error) { %>
+
+        <div class="flash-message error">
+
+            <div class="flash-icon">
+                !
+            </div>
+
+            <span>
+                <%= messages.error %>
+            </span>
+
+        </div>
+
+    <% } %>
+
+
+
+    <!-- ================= UPDATE POST CARD ================= -->
+
+    <section class="update-card">
+
+
+        <!-- ================= CARD HEADER ================= -->
+
+        <div class="update-header">
+
+            <div class="update-icon">
+                ✎
+            </div>
+
+
+            <div>
+
+                <h1>
+                    Edit Post
+                </h1>
+
+                <p>
+                    Update your post details below.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= FORM ================= -->
+
+        <form
+            action="/posts/<%= post.id %>/update"
+            method="POST"
+            enctype="multipart/form-data"
+            class="update-form"
+        >
+
+
+            <!-- ================= CURRENT IMAGE ================= -->
+
+            <% if (post.imageurl) { %>
+
+                <div class="current-image-section">
+
+                    <label>
+                        Current Image
+                    </label>
+
+
+                    <div class="current-image-container">
+
+                        <img
+                            src="<%= post.imageurl %>"
+                            alt="Current post image"
+                            class="current-image"
+                        >
+
+                    </div>
+
+                </div>
+
+            <% } %>
+
+
+
+            <!-- ================= NEW IMAGE ================= -->
+
+            <div class="form-group">
+
+                <label for="image">
+                    Change Image
+                </label>
+
+
+                <input
+                    type="file"
+                    id="image"
+                    name="image"
+                    class="image-input"
+                    accept="image/*"
+                >
+
+
+                <small>
+                    Leave empty if you want to keep the current image.
+                </small>
+
+            </div>
+
+
+
+            <!-- ================= CAPTION ================= -->
+
+            <div class="form-group">
+
+                <label for="caption">
+                    Caption
+                </label>
+
+
+                <textarea
+                    id="caption"
+                    name="caption"
+                    class="caption-input"
+                    placeholder="Write something about your post..."
+                    rows="5"
+                ><%= post.caption || "" %></textarea>
+
+            </div>
+
+
+
+            <!-- ================= LOCATION ================= -->
+
+            <div class="form-group">
+
+                <label for="location">
+                    Location
+                </label>
+
+
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    class="text-input"
+                    placeholder="Enter location"
+                    value="<%= post.location || "" %>"
+                >
+
+            </div>
+
+
+
+            <!-- ================= VISIBILITY ================= -->
+
+            <div class="form-group">
+
+                <label for="visibility">
+                    Visibility
+                </label>
+
+
+                <select
+                    id="visibility"
+                    name="visibility"
+                    class="select-input"
+                >
+
+                    <option
+                        value="public"
+                        <%= post.visibility === "public"
+                            ? "selected"
+                            : "" %>
+                    >
+                        🌎 Public
+                    </option>
+
+
+                    <option
+                        value="private"
+                        <%= post.visibility === "private"
+                            ? "selected"
+                            : "" %>
+                    >
+                        🔒 Private
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- ================= ACTIONS ================= -->
+
+            <div class="form-actions">
+
+
+                <a
+                    href="/posts/<%= post.id %>"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="update-btn"
+                >
+                    Update Post
+                </button>
+
+            </div>
+
+
+        </form>
+
+
+    </section>
+
+
+</main>
+
+
+</body>
+
+</html>

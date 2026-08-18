@@ -8,13 +8,15 @@ router.post(
     commentController.createComment
 );
 
-router.put(
-    "/comments/:id",
+router.get("/comments/:id/edit",authMiddleware,commentController.showUpdate)
+
+router.post(
+    "/comments/:id/edit",
     authMiddleware,
     commentController.updateComment
 );
 
-router.delete(
+router.post(
     "/comments/:id",
     authMiddleware,
     commentController.deleteComment
